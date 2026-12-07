@@ -18,12 +18,13 @@ export function verifyPath<T>(path: StoragePaths, initialData: T = {} as T): str
 
 export function isBan(user: User): boolean {
     const banlistPath = verifyPath(StoragePaths.DEFAULT_BANLIST_FILE, []);
+    const identifier = (user.nickname ?? user.name)?.toLowerCase();
 
     try {
         const fileContent = readFileSync(banlistPath, 'utf8');
         const bannedNames: string[] = JSON.parse(fileContent);
 
-        return bannedNames.some(bannedName => bannedName.toLowerCase() === user.nickname?.toLowerCase());
+        return bannedNames.some(bannedName => bannedName.toLowerCase() === identifier);
     } catch {
         return false;
     }
@@ -31,12 +32,13 @@ export function isBan(user: User): boolean {
 
 export function ban(name: string) {
     const banlistPath = verifyPath(StoragePaths.DEFAULT_BANLIST_FILE, []);
+    const normalized = name.trim().toLowerCase();
 
     try {
         const fileContent = readFileSync(banlistPath, 'utf8');
         const bannedNames: string[] = JSON.parse(fileContent);
-        if (!bannedNames.includes(name)) {
-            bannedNames.push(name);
+        if (!bannedNames.some(n => n.toLowerCase() === normalized)) {
+            bannedNames.push(normalized);
             writeFileSync(banlistPath, JSON.stringify(bannedNames));
         }
     } catch {
@@ -46,13 +48,13 @@ export function ban(name: string) {
 
 export function unban(name: string) {
     const banlistPath = verifyPath(StoragePaths.DEFAULT_BANLIST_FILE, []);
+    const normalized = name.trim().toLowerCase();
 
     try {
         const fileContent = readFileSync(banlistPath, 'utf8');
         const bannedNames: string[] = JSON.parse(fileContent);
-        console.log(bannedNames);
-        if (bannedNames.includes(name)) {
-            const newlist = bannedNames.filter(n => n !== name);
+        if (bannedNames.some(n => n.toLowerCase() === normalized)) {
+            const newlist = bannedNames.filter(n => n.toLowerCase() !== normalized);
             writeFileSync(banlistPath, JSON.stringify(newlist));
         }
     } catch {

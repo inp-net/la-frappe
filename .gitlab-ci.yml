@@ -1,28 +1,43 @@
 stages:
     - quality
+    - test
     - build
 
-lint_and_check:
-    stage: quality
-    image: node:22
+.default_rules: &default_rules
     rules:
         - if: $CI_COMMIT_BRANCH
         - if: $CI_MERGE_REQUEST_ID
         - if: $CI_COMMIT_TAG
-    before_script:
-        - corepack enable
-        - corepack prepare pnpm@12.6.0 --activate
-        - pnpm config set store-dir .pnpm-store
+
+.pnpm_setup: &pnpm_setup
+    image: node:22
     cache:
         key:
             files:
                 - pnpm-lock.yaml
         paths:
             - .pnpm-store
-    script:
+    before_script:
+        - corepack enable
+        - corepack prepare pnpm@12.6.0 --activate
+        - pnpm config set store-dir .pnpm-store
         - pnpm install --frozen-lockfile
+
+lint:
+    <<: *pnpm_setup
+    <<: *default_rules
+    stage: quality
+    script:
         - pnpm lint
         - pnpm check
+
+tests:
+    <<: *pnpm_setup
+    <<: *default_rules
+    stage: test
+    script:
+        - pnpm exec svelte-kit sync
+        - pnpm test:unit
 
 .buildkit:
     image:
@@ -50,8 +65,8 @@ build:
     script:
         - |
             buildctl-daemonless.sh build \
-                --frontend=dockerfile.v0 \
-                --local context=. \
-                --local dockerfile=. \
-                --output type=image,name=$CI_REGISTRY_IMAGE:$CI_COMMIT_TAG,push=true
+              --frontend=dockerfile.v0 \
+              --local context=. \
+              --local dockerfile=. \
+              --output type=image,name=$CI_REGISTRY_IMAGE:$CI_COMMIT_TAG,push=true
         - echo "Successfully built and pushed $CI_REGISTRY_IMAGE:$CI_COMMIT_TAG"
