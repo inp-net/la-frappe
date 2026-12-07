@@ -36,6 +36,7 @@ tests:
     <<: *default_rules
     stage: test
     script:
+        - pnpm exec svelte-kit sync
         - pnpm test:unit
 
 .buildkit:
