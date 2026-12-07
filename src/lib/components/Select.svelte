@@ -1,25 +1,20 @@
 <script lang="ts">
-    import type { Component, Snippet } from "svelte";
-    import type {
-        HTMLSelectAttributes,
-        HTMLInputAttributes,
-    } from "svelte/elements";
-    import { ChevronDown } from "@lucide/svelte";
+    import type { Component, Snippet } from 'svelte';
+    import type { HTMLSelectAttributes, HTMLInputAttributes } from 'svelte/elements';
+    import { ChevronDown } from '@lucide/svelte';
 
     type BaseProps = {
         options: string[];
-        icon?: Component<any>; // Cleaner type for Lucide icons in Svelte 5
+        icon?: Component<Record<string, unknown>>;
         value: string;
         placeholder?: string;
         disabled?: boolean;
         id?: string;
-        type?: "select" | "datalist";
+        type?: 'select' | 'datalist';
         children?: Snippet;
     };
 
-    type Props = BaseProps & 
-        Omit<HTMLSelectAttributes, keyof BaseProps> & 
-        Omit<HTMLInputAttributes, keyof BaseProps>;
+    type Props = BaseProps & Omit<HTMLSelectAttributes, keyof BaseProps> & Omit<HTMLInputAttributes, keyof BaseProps>;
 
     let {
         options = [],
@@ -28,7 +23,7 @@
         children,
         placeholder,
         disabled = false,
-        type = "select",
+        type = 'select',
         id,
         class: className,
         ...rest
@@ -37,11 +32,7 @@
     const fallbackId = Math.random().toString(36).substring(2, 9);
     const datalistId = $derived(id || `datalist-${fallbackId}`);
 
-    const classes = $derived(
-        ["text-input", icon && "text-input-has-icon", className]
-            .filter(Boolean)
-            .join(" "),
-    );
+    const classes = $derived(['text-input', icon && 'text-input-has-icon', className].filter(Boolean).join(' '));
 </script>
 
 <label class={classes}>
@@ -62,17 +53,10 @@
             </span>
         {/if}
 
-        {#if type === "datalist"}
-            <input
-                type="text"
-                bind:value
-                {disabled}
-                {placeholder}
-                list={datalistId}
-                {...rest}
-            />
+        {#if type === 'datalist'}
+            <input type="text" bind:value {disabled} {placeholder} list={datalistId} {...rest} />
             <datalist id={datalistId}>
-                {#each options as option}
+                {#each options as option, index (index)}
                     <option value={option}>{option}</option>
                 {/each}
             </datalist>
@@ -81,7 +65,7 @@
                 {#if placeholder}
                     <option value="" disabled selected>{placeholder}</option>
                 {/if}
-                {#each options as option}
+                {#each options as option, index (index)}
                     <option value={option}>{option}</option>
                 {/each}
             </select>
@@ -92,7 +76,6 @@
 </label>
 
 <style>
-    /* Your CSS remains excellent and untouched! */
     .text-input {
         display: inline-flex;
         flex-direction: column;
@@ -162,21 +145,19 @@
         padding-left: var(--padding-x-icon);
     }
 
-    .input-wrapper:has(select:focus-visible, input:focus-visible):not(
-            [data-disabled="true"]
-        ) {
+    .input-wrapper:has(select:focus-visible, input:focus-visible):not([data-disabled='true']) {
         box-shadow: inset 0 0 0 1px var(--color-border-focus);
     }
 
-    .input-wrapper[data-disabled="true"] {
+    .input-wrapper[data-disabled='true'] {
         --base-color: var(--color-neutral);
         cursor: not-allowed;
         box-shadow: inset 0 0 0 1px var(--color-border-subtle);
         background-color: var(--color-bg);
     }
 
-    .input-wrapper[data-disabled="true"] select,
-    .input-wrapper[data-disabled="true"] input {
+    .input-wrapper[data-disabled='true'] select,
+    .input-wrapper[data-disabled='true'] input {
         cursor: not-allowed;
         color: var(--color-border-subtle);
     }

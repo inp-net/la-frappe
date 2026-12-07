@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { signIn } from "@auth/sveltekit/client";
+    import { signIn } from '@auth/sveltekit/client';
     import { Button, Stack, Flex, Frame } from 'azucar-ui';
     import { CircleArrowRight } from '@lucide/svelte';
     import type { PageData } from './$types.js';
@@ -10,21 +10,15 @@
     }
     let { data }: Props = $props();
 
-    const imageModules = import.meta.glob<{ default: string }>(
-        '$lib/assets/examples/*.webp', { eager: true }
-    );
+    const imageModules = import.meta.glob<{ default: string }>('$lib/assets/examples/*.webp', { eager: true });
 
-    const allImages = Object.values(imageModules).map((mod) => mod.default);
+    const allImages = Object.values(imageModules).map(mod => mod.default);
 
-    const randomThree = [...allImages]
-        .sort(() => Math.random() - 0.5)
-        .slice(0, 3);
+    const randomThree = [...allImages].sort(() => Math.random() - 0.5).slice(0, 3);
 </script>
 
 <svelte:head>
-    <title>
-        La Frappe · Connexion
-    </title>
+    <title>La Frappe · Connexion</title>
 </svelte:head>
 
 <Logo />
@@ -37,19 +31,19 @@
 <div class="page-wrapper">
     <Flex direction="column" gap="xl" align="center" style="max-width: 800px; width: 100%; margin: 1rem auto 0;">
         <Flex justify="center" align="center" gap="md" wrap={false} style="width: 100%;">
-            {#each randomThree as src, i}
-                <img class="example-img" {src} alt="Example {i + 1}" style={`margin-top: calc(var(--size-xl) * ${i-1})`} />
+            {#each randomThree as src, i (i)}
+                <img class="example-img" {src} alt="Example {i + 1}" style={`margin-top: calc(var(--size-xl) * ${i - 1})`} />
             {/each}
         </Flex>
         <div class="login-frame">
             <Frame transparent>
-                <Stack align="center" gap="lg" margin='lg'>
-                    <img class='wordmark' src='inpnet-wordmark.svg' alt='inpnet-logo' />
+                <Stack align="center" gap="lg" margin="lg">
+                    <img class="wordmark" src="inpnet-wordmark.svg" alt="inpnet-logo" />
                     <Flex>
                         <p>Service proposé par net7 pour INP-net.</p>
                     </Flex>
                     <Flex>
-                        <Button icon={CircleArrowRight} onclick={() => signIn("authentik", { redirectTo: "/browse" })}>
+                        <Button icon={CircleArrowRight} onclick={() => signIn('authentik', { redirectTo: '/browse' })}>
                             {#if data.isFakeAuth}
                                 Se connecter (Mode Test Local)
                             {:else}

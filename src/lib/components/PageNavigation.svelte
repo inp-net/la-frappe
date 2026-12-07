@@ -7,10 +7,7 @@
         maxPage: number;
     };
 
-    let {
-        page = $bindable(0),
-        maxPage = 0,
-    }: Props = $props();
+    let { page = $bindable(0), maxPage = 0 }: Props = $props();
 
     let maxPagePrint = $derived(maxPage + 1);
 
@@ -28,28 +25,13 @@
 </script>
 
 <Flex align="center">
-    <Button
-        onclick={() => handleArrowClick(-1)}
-        disabled={page === 0}
-        icon={ArrowLeft}
-    />
+    <Button onclick={() => handleArrowClick(-1)} disabled={page === 0} icon={ArrowLeft} />
     <Flex gap="xs" align="center">
-        <p>Page </p>
-        <input 
-            type="number" 
-            min="1" 
-            max={maxPagePrint} 
-            value={page + 1}
-            oninput={handleInput}
-            class="page-input"
-        />
-        <p> / {maxPagePrint}</p>
+        <p>Page</p>
+        <input type="number" min="1" max={maxPagePrint} value={page + 1} oninput={handleInput} class="page-input" />
+        <p>/ {maxPagePrint}</p>
     </Flex>
-    <Button
-        onclick={() => handleArrowClick(1)}
-        disabled={page === maxPage}
-        icon={ArrowRight}
-    />
+    <Button onclick={() => handleArrowClick(1)} disabled={page === maxPage} icon={ArrowRight} />
 </Flex>
 
 <style>
@@ -65,4 +47,3 @@
         background-color: transparent;
     }
 </style>
-

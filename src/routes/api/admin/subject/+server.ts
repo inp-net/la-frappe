@@ -8,9 +8,9 @@
 // export const POST: RequestHandler = async ({ request }) => {
 //
 //     // TODO gérer les admins en DB
-//     return json({ 
-//         error: 'Not Implemented', 
-//         message: 'Cet endpoint est en cours de construction.' 
+//     return json({
+//         error: 'Not Implemented',
+//         message: 'Cet endpoint est en cours de construction.'
 //     }, { status: 501 });
 //
 //     // ------

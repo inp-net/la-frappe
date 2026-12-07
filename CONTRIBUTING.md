@@ -73,15 +73,15 @@ Churros utilise la convention des [Conventional Commits](https://www.conventiona
 Où:
 
 - `<type>` est un des types suivants :
-  - `build`: changements qui affectent le système de build
-  - `ci`: changements concernant les fichiers et scripts d'intégration continue
-  - `docs`: changements concernant la documentation
-  - `feat`: ajout d'une nouvelle fonctionnalité
-  - `fix`: correction d'un bug
-  - `perf`: amélioration des performances
-  - `refactor`: réorganisation du code, qui ne change pas son comportement
-  - `style`: modifications d'apparence du site
-  - `test`: ajout ou modification de tests
+    - `build`: changements qui affectent le système de build
+    - `ci`: changements concernant les fichiers et scripts d'intégration continue
+    - `docs`: changements concernant la documentation
+    - `feat`: ajout d'une nouvelle fonctionnalité
+    - `fix`: correction d'un bug
+    - `perf`: amélioration des performances
+    - `refactor`: réorganisation du code, qui ne change pas son comportement
+    - `style`: modifications d'apparence du site
+    - `test`: ajout ou modification de tests
 - `<scope optionnel>` est un élément optionnel précisant la portée du commit (ex: login, ui...). **Quand il n'y a pas de scope, ne pas mettre de parenthèses.**
 - `<description>` est une description courte du changement, sous forme de phrase à l'infinif. Pour les fix de bugs, on peut mettre une phrase au passé qui décrit le comportement avant le fix. (ex: `fix(login): login button redirected to wrong page`)
 - `<issues(s) fermées>` est une liste optionnelle d'issues fermées par ce commit. Il faut mettre `(closes #<numéro de l'issue>)` pour chaque issue fermée. Si le commit ne ferme pas d'issue, ne pas mettre cette partie.

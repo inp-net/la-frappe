@@ -18,10 +18,7 @@ import { writeFile } from 'node:fs/promises';
 export const POST: RequestHandler = async ({ request, locals }) => {
     const session = await locals.auth();
     if (!session) {
-        return json(
-            { error: 'Unauthorized', message: 'Vous devez être connecté' },
-            { status: 401 }
-        );
+        return json({ error: 'Unauthorized', message: 'Vous devez être connecté' }, { status: 401 });
     }
 
     let oldName: string;
@@ -36,16 +33,10 @@ export const POST: RequestHandler = async ({ request, locals }) => {
         metadata = body.metadata;
 
         if (!oldName || !metadata || typeof metadata !== 'object') {
-            return json(
-                { error: 'Bad Request', message: '`oldName` et `metadata` sont requis.' },
-                { status: 400 }
-            );
+            return json({ error: 'Bad Request', message: '`oldName` et `metadata` sont requis.' }, { status: 400 });
         }
     } catch {
-        return json(
-            { error: 'Bad Request', message: 'Payload JSON invalide.' },
-            { status: 400 }
-        );
+        return json({ error: 'Bad Request', message: 'Payload JSON invalide.' }, { status: 400 });
     }
 
     // Ecrire les métadonnées

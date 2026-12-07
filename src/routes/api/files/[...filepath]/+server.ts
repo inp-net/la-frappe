@@ -8,12 +8,17 @@ import path from 'path';
 function getMimeType(filePath: string): string {
     const ext = path.extname(filePath).toLowerCase();
     switch (ext) {
-        case '.pdf': return 'application/pdf';
-        case '.json': return 'application/json';
-        case '.png': return 'image/png';
+        case '.pdf':
+            return 'application/pdf';
+        case '.json':
+            return 'application/json';
+        case '.png':
+            return 'image/png';
         case '.jpg':
-        case '.jpeg': return 'image/jpeg';
-        default: return 'application/octet-stream';
+        case '.jpeg':
+            return 'image/jpeg';
+        default:
+            return 'application/octet-stream';
     }
 }
 

@@ -9,20 +9,20 @@ export enum DocumentType {
     DM = 'DM',
     BE = 'BE',
     DIAPOSITIVES = 'Diapositives'
-};
+}
 
 /** Les données de sauvegarde dans le serveur. */
 export enum StoragePaths {
-    DEFAULT_PAGE_LOCATION     =  'browse/',            //  emplacement de la navigation svelte
-    DEFAULT_DB_LOCATION       =  'data/frappe_tree',   //  emplacement de l'arbre
-    DEFAULT_SUBJECT_LOCATION  =  'data/uploads',       //  emplacement des UEs
-    DEFAULT_LOG_LOCATION      =  'data/logs',          //  emplacement des logs
-    DEFAULT_BANLIST_FILE      =  'data/banlist.json',  //  emplacement des banlist
-    DEFAULT_CONFIG_FILE       =  'data/config.json'    //  emplacement du fichier config
-};
+    DEFAULT_PAGE_LOCATION = 'browse/', //  emplacement de la navigation svelte
+    DEFAULT_DB_LOCATION = 'data/frappe_tree', //  emplacement de l'arbre
+    DEFAULT_SUBJECT_LOCATION = 'data/uploads', //  emplacement des UEs
+    DEFAULT_LOG_LOCATION = 'data/logs', //  emplacement des logs
+    DEFAULT_BANLIST_FILE = 'data/banlist.json', //  emplacement des banlist
+    DEFAULT_CONFIG_FILE = 'data/config.json' //  emplacement du fichier config
+}
 
 export enum LogCategory {
-    DOCUMENT_ADD = "AddDocument"
+    DOCUMENT_ADD = 'AddDocument'
 }
 
 /** Le struct qui représente un fichier. */
@@ -59,7 +59,7 @@ export type UploadDocument = {
     author?: string;
     number?: number;
     retake?: boolean;
-}
+};
 
 /** Inputs possibles pour traiter une erreur d'arborescence. */
 export enum ErrorInputType {
@@ -72,12 +72,12 @@ export type ErrorData = {
     name: string;
     inputNames: string[];
     inputTypes: ErrorInputType[];
-}
+};
 
 export type SubjectData = {
-    files: FileData[];  // Fichiers dans l'UE
-    paths: string[];    // Pointeurs de l'UE
-}
+    files: FileData[]; // Fichiers dans l'UE
+    paths: string[]; // Pointeurs de l'UE
+};
 
 export interface SubjectMetadata {
     paths?: string[];

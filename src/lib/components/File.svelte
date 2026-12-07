@@ -2,8 +2,8 @@
     import { toast } from 'svelte-sonner';
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
-    import { StoragePaths, type FileData } from '#lib/types/types.js';
-    import { Flex, Frame, Button } from "azucar-ui";
+    import { type FileData } from '#lib/types/types.js';
+    import { Flex, Frame, Button } from 'azucar-ui';
     import { Folder, File, X } from '@lucide/svelte';
 
     let isHovered = $state(false);
@@ -15,7 +15,7 @@
         metadata?: Snippet;
     };
 
-    let { fileItem, url, showCross = false, metadata } : Props = $props();
+    let { fileItem, url, showCross = false, metadata }: Props = $props();
 
     import { page } from '$app/state';
 
@@ -34,14 +34,12 @@
             action: {
                 label: 'Supprimer',
                 onClick: () => {
-                    if (formElement)
-                        formElement.requestSubmit();
+                    if (formElement) formElement.requestSubmit();
                 }
             },
             cancel: {
                 label: 'Annuler',
-                onClick: () => {
-                }
+                onClick: () => {}
             }
         });
     }
@@ -60,14 +58,14 @@
         href={url}
         target={fileItem.isDirectory ? '' : '_blank'}
         variant="ghost"
-        onmouseenter={() => isHovered = true} 
-        onmouseleave={() => isHovered = false}
+        onmouseenter={() => (isHovered = true)}
+        onmouseleave={() => (isHovered = false)}
         style="padding: 0; margin: 0; text-decoration: none; flex: 1 1 0; min-width: 0; display: flex; width: 100%;"
     >
-        <Frame 
-            transparent={false} 
-            border={isHovered} 
-            shadow={isHovered} 
+        <Frame
+            transparent={false}
+            border={isHovered}
+            shadow={isHovered}
             style="flex: 1 1 0; min-width: 0; width: 100%; max-width: 100%; padding: var(--size-sm) var(--size-lg); box-sizing: border-box; display: flex;"
         >
             <Flex wrap={false} align="center" style="min-width: 0; width: 100%;">
@@ -76,10 +74,15 @@
                 {:else}
                     <File size="1em" />
                 {/if}
-                
+
                 <div class="native-scroll-wrapper">
                     <Flex gap="lg" style="flex-grow: 1;" justify="space-between" wrap={false}>
-                        <abbr class="file-name" title={fileItem.type && fileItem.date && fileItem.author ? `${fileItem.type} - ${fileItem.date} -${fileItem.author}` : ``}>
+                        <abbr
+                            class="file-name"
+                            title={fileItem.type && fileItem.date && fileItem.author
+                                ? `${fileItem.type} - ${fileItem.date} -${fileItem.author}`
+                                : ``}
+                        >
                             {formattedName}
                         </abbr>
                         <Flex align="center" wrap={false} gap="sm">
@@ -87,21 +90,15 @@
                         </Flex>
                     </Flex>
                 </div>
-                <Flex gap="lg">
-                </Flex>
+                <Flex gap="lg"></Flex>
             </Flex>
         </Frame>
     </Button>
-    
+
     {#if !fileItem.isDirectory && showCross}
         <form bind:this={formElement} method="POST" action="?/delete" style="flex-shrink: 0;">
             <input type="hidden" name="path" value={realPath} />
-            <Button 
-                variant='outline'
-                type="button"
-                icon={X}
-                onclick={handleDeleteClick}
-            />
+            <Button variant="outline" type="button" icon={X} onclick={handleDeleteClick} />
         </form>
     {/if}
 </Flex>

@@ -1,7 +1,7 @@
 import type { PageServerLoad } from './$types.js';
 import { join } from 'path';
 import { redirect, fail, error } from '@sveltejs/kit';
-import { type FileData, StoragePaths, type UploadDocument, DocumentType } from '#lib/types/types.js';
+import { type FileData, StoragePaths } from '#lib/types/types.js';
 import { getFilesAt, securePath, deleteFile, type ValidatedPath } from '#lib/server/fileService.js';
 import { getConfig } from '#lib/server/authService.js';
 import type { Actions } from './$types.js';
@@ -12,27 +12,27 @@ export const load: PageServerLoad = async ({ params, locals }) => {
         throw redirect(303, '/');
     }
 
-    const rawPath = params.path || "";
+    const rawPath = params.path || '';
     const safeRelativePath = securePath(rawPath);
 
-    if (rawPath !== "" && !safeRelativePath) {
-        throw error(400, "Invalid file path");
+    if (rawPath !== '' && !safeRelativePath) {
+        throw error(400, 'Invalid file path');
     }
 
-    const fullPath = join(process.cwd(), StoragePaths.DEFAULT_DB_LOCATION, safeRelativePath || "") as ValidatedPath;
+    const fullPath = join(process.cwd(), StoragePaths.DEFAULT_DB_LOCATION, safeRelativePath || '') as ValidatedPath;
     const files: FileData[] = getFilesAt(fullPath, StoragePaths.DEFAULT_DB_LOCATION);
 
     return {
         files,
-        currentPath: safeRelativePath || "",
+        currentPath: safeRelativePath || '',
         user: session.user,
         admin: locals.isAdmin,
-        isLocked: getConfig("isImportLocked") === 'true'
+        isLocked: getConfig('isImportLocked') === 'true'
     };
 };
 
 export const actions: Actions = {
-    addDocument: async({ request, fetch, params }) => {
+    addDocument: async ({ request, fetch, params }) => {
         const form = await request.formData();
         const formDocument: File = form.get('document') as File;
         if (formDocument.size == 0) {
@@ -41,16 +41,16 @@ export const actions: Actions = {
             });
         }
 
-        if (getConfig("isImportLocked") === 'true') {
+        if (getConfig('isImportLocked') === 'true') {
             return fail(400, {
                 message: "L'import de document est interrompu"
             });
         }
 
-        const currentPath: string = params.path || "";
+        const currentPath: string = params.path || '';
         const fullPath: ValidatedPath = join(process.cwd(), StoragePaths.DEFAULT_DB_LOCATION, currentPath) as ValidatedPath;
 
-        form.append("path", fullPath);
+        form.append('path', fullPath);
 
         try {
             const response = await fetch('/api/add-document', {
@@ -73,14 +73,13 @@ export const actions: Actions = {
             });
         }
     },
-    delete: async({ request, locals }) => {
+    delete: async ({ request, locals }) => {
         if (!locals.isAdmin) {
             return fail(403, { message: 'Accès refusé.' });
         }
 
         const formData = await request.formData();
         const path: string | null = join(StoragePaths.DEFAULT_DB_LOCATION, formData.get('path') as string);
-        if (path)
-            deleteFile(path);
+        if (path) deleteFile(path);
     }
 } satisfies Actions;

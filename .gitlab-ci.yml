@@ -1,3 +1,29 @@
+stages:
+    - quality
+    - build
+
+lint_and_check:
+    stage: quality
+    image: node:22
+    rules:
+        - if: $CI_COMMIT_BRANCH
+        - if: $CI_MERGE_REQUEST_ID
+        - if: $CI_COMMIT_TAG
+    before_script:
+        - corepack enable
+        - corepack prepare pnpm@12.6.0 --activate
+        - pnpm config set store-dir .pnpm-store
+    cache:
+        key:
+            files:
+                - pnpm-lock.yaml
+        paths:
+            - .pnpm-store
+    script:
+        - pnpm install --frozen-lockfile
+        - pnpm lint
+        - pnpm check
+
 .buildkit:
     image:
         name: moby/buildkit:rootless
@@ -15,9 +41,6 @@
               }
             }
             EOF
-
-stages:
-    - build
 
 build:
     extends: .buildkit

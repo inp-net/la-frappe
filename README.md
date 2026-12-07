@@ -202,7 +202,6 @@ dans [authService](src/lib/server/authService.ts).
 
 `isImportLocked` : Bloque la possibilité d'ajouter des documents aux utilisateurs.
 
-
 ## API
 
 Ce fichier contient tous les utilitaires pour le projet.

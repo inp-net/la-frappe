@@ -5,12 +5,12 @@ SELECT json_agg(subject_json) FROM (
         'id', "Subject"."id",
         'name', "Subject"."name",
         'paths', json_agg(
-            DISTINCT CONCAT_WS('/', 
-                "School"."name", 
-                "Major"."name", 
+            DISTINCT CONCAT_WS('/',
+                "School"."name",
+                "Major"."name",
                 CASE WHEN "Subject"."forApprentices" THEN 'FISA' ELSE 'FISE' END,
                 "Subject"."yearTier" || 'A',
-                "Minor"."name", 
+                "Minor"."name",
                 "TeachingUnit"."name"
             )
         ),

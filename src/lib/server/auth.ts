@@ -9,24 +9,24 @@ export const { handle, signIn, signOut } = SvelteKitAuth({
         Authentik({
             clientId: env.AUTHENTIK_ID,
             clientSecret: env.AUTHENTIK_SECRET,
-            issuer: env.AUTHENTIK_ISSUER,
-        }),
+            issuer: env.AUTHENTIK_ISSUER
+        })
     ],
     callbacks: {
-        async jwt({ token, profile }: { token: Record<string, any>; profile?: Record<string, any> }) {
+        async jwt({ token, profile }: { token: Record<string, unknown>; profile?: Record<string, unknown> }) {
             if (profile) {
                 if ('nickname' in profile) token.nickname = profile.nickname;
                 if ('groups' in profile) token.groups = profile.groups;
             }
             return token;
         },
-        async session({ session, token }: { session: any; token: Record<string, any> }) {
+        async session({ session, token }: { session: { user?: Record<string, unknown> }; token: Record<string, unknown> }) {
             if (session?.user) {
                 if (token.nickname) session.user.nickname = token.nickname as string;
                 if (token.groups) session.user.groups = token.groups as string[];
             }
             return session;
-        },
+        }
     },
-    trustHost: true,
+    trustHost: true
 } satisfies SvelteKitAuthConfig);

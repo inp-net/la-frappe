@@ -1,15 +1,9 @@
 <script lang="ts">
     import type { LayoutProps } from './$types.js';
 
-    import {
-        ArrowLeft,
-    } from '@lucide/svelte';
+    import { ArrowLeft } from '@lucide/svelte';
 
-    import {
-        Button,
-        Flex,
-        Stack
-    } from 'azucar-ui'
+    import { Button, Flex } from 'azucar-ui';
 
     let { children }: LayoutProps = $props();
 </script>

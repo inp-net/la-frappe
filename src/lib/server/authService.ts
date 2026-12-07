@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, writeFileSync, readFileSync } from 'fs';
 import { dirname } from 'path';
 
 /** Génère le fichier s'il n'existe pas avec la valeur initiale fournie. */
- export function verifyPath<T>(path: StoragePaths, initialData: T = {} as T): string {
+export function verifyPath<T>(path: StoragePaths, initialData: T = {} as T): string {
     if (!existsSync(path)) {
         const dir = dirname(path);
         if (!existsSync(dir)) {
@@ -23,10 +23,8 @@ export function isBan(user: User): boolean {
         const fileContent = readFileSync(banlistPath, 'utf8');
         const bannedNames: string[] = JSON.parse(fileContent);
 
-        return bannedNames.some(
-            bannedName => bannedName.toLowerCase() === user.nickname?.toLowerCase()
-        );
-    } catch (error) {
+        return bannedNames.some(bannedName => bannedName.toLowerCase() === user.nickname?.toLowerCase());
+    } catch {
         return false;
     }
 }
@@ -39,9 +37,9 @@ export function ban(name: string) {
         const bannedNames: string[] = JSON.parse(fileContent);
         if (!bannedNames.includes(name)) {
             bannedNames.push(name);
-            writeFileSync(banlistPath, JSON.stringify(bannedNames))
+            writeFileSync(banlistPath, JSON.stringify(bannedNames));
         }
-    } catch (error) {
+    } catch {
         return false;
     }
 }
@@ -55,9 +53,9 @@ export function unban(name: string) {
         console.log(bannedNames);
         if (bannedNames.includes(name)) {
             const newlist = bannedNames.filter(n => n !== name);
-            writeFileSync(banlistPath, JSON.stringify(newlist))
+            writeFileSync(banlistPath, JSON.stringify(newlist));
         }
-    } catch (error) {
+    } catch {
         return false;
     }
 }
@@ -69,7 +67,7 @@ export function getBanList(): string[] {
         const fileContent = readFileSync(banlistPath, 'utf8');
         const bannedNames: string[] = JSON.parse(fileContent);
         return bannedNames;
-    } catch (error) {
+    } catch {
         return [];
     }
 }

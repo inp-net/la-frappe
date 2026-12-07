@@ -9,7 +9,7 @@
         shadow?: boolean;
         border?: boolean;
         isUnfolded?: boolean;
-    }
+    };
 
     let {
         summary = '',
@@ -21,19 +21,12 @@
         ...rest
     }: Props = $props();
 
-    const arrowSize = "1.1em";
-    const styles = $derived(
-        [rest.style, 'padding: 0;'].filter(Boolean).join(' ')
-    );
+    const arrowSize = '1.1em';
+    const styles = $derived([rest.style, 'padding: 0;'].filter(Boolean).join(' '));
 </script>
 
-<Frame 
-    {transparent}
-    {shadow}
-    {border}
-    style={styles}
->
-    <details open={isUnfolded} >
+<Frame {transparent} {shadow} {border} style={styles}>
+    <details open={isUnfolded}>
         <summary class="details-header">
             <Flex gap="sm" align="center">
                 <ChevronDown size={arrowSize} class="arrow" />
@@ -42,7 +35,7 @@
         </summary>
         <div class="content">
             <!-- no shade pour Firefox, en tout cas sur mon firefox -->
-            <hr/>
+            <hr />
             {@render children?.()}
         </div>
     </details>
@@ -76,7 +69,9 @@
     summary {
         list-style: none;
         cursor: pointer;
-        font-family: Space Grotesk, sans-serif;
+        font-family:
+            Space Grotesk,
+            sans-serif;
         font-weight: 700;
     }
     summary::-webkit-details-marker {
@@ -85,6 +80,4 @@
     summary::marker {
         display: none;
     }
-
 </style>
-

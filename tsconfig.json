@@ -5,13 +5,8 @@
         "strict": true,
         "module": "NodeNext",
         "moduleResolution": "NodeNext",
-        "skipLibCheck": true
+        "skipLibCheck": true,
+        "types": ["node"]
     },
-    "include": [
-        "src/**/*.ts",
-        "src/**/*.js",
-        "src/**/*.svelte",
-        ".svelte-kit/ambient.d.ts",
-        ".svelte-kit/types/*"
-    ]
+    "include": ["src/**/*.ts", "src/**/*.js", "src/**/*.svelte", ".svelte-kit/ambient.d.ts", ".svelte-kit/types/*"]
 }

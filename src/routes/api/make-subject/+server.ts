@@ -13,10 +13,13 @@ export const POST: RequestHandler = async ({ request, locals }) => {
     }
 
     if (isBan(session.user)) {
-        return json({ 
-            error: 'Forbidden', 
-            message: "Vous êtes banni."
-        }, { status: 403 });
+        return json(
+            {
+                error: 'Forbidden',
+                message: 'Vous êtes banni.'
+            },
+            { status: 403 }
+        );
     }
 
     try {
@@ -30,10 +33,11 @@ export const POST: RequestHandler = async ({ request, locals }) => {
         createSubject(safeName, paths, merge);
         await constructTree();
         return json({ message: 'UE crée avec succès' }, { status: 201 });
-    } catch (err: any) {
-        console.error("FS Error:", err);
-        const status = err.status || 500;
-        const message = err.message || "Une erreur interne est survenue.";
+    } catch (err: unknown) {
+        console.error('FS Error:', err);
+        const e = err as { status?: number; message?: string };
+        const status = e.status || 500;
+        const message = e.message || 'Une erreur interne est survenue.';
         return json({ message }, { status });
     }
 };
