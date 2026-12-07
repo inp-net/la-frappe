@@ -9,8 +9,6 @@ lint_and_check:
         - if: $CI_COMMIT_BRANCH
         - if: $CI_MERGE_REQUEST_ID
         - if: $CI_COMMIT_TAG
-    variables:
-        PNPM_HOME: /root/.local/share/pnpm
     before_script:
         - corepack enable
         - corepack prepare pnpm@12.6.0 --activate
