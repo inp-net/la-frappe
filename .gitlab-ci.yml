@@ -1,5 +1,6 @@
 stages:
     - quality
+    - test
     - build
 
 lint_and_check:
@@ -23,6 +24,21 @@ lint_and_check:
         - pnpm install --frozen-lockfile
         - pnpm lint
         - pnpm check
+
+unit_tests:
+    stage: test
+    image: node:22-alpine
+    cache:
+        key: ${CI_COMMIT_REF_SLUG}
+        paths:
+            - .pnpm-store
+    before_script:
+        - corepack enable
+        - corepack prepare pnpm@latest --activate
+        - pnpm config set store-dir .pnpm-store
+        - pnpm install --frozen-lockfile
+    script:
+        - pnpm test:unit
 
 .buildkit:
     image:

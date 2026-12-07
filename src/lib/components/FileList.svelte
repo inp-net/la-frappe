@@ -11,13 +11,23 @@
         metadatas?: ((f: FileData) => string)[];
         options?: string[];
         option?: string;
+        showPerPage?: number;
         getUrl: (file: FileData) => string;
         children?: Snippet;
         // Custom filter function defined by the parent (total flexibility)
         filter?: (file: FileData, searchValue: string, option?: string) => boolean;
     }
 
-    let { files, metadatas = [], options = [], option = $bindable('Tous'), getUrl, children, filter }: Props = $props();
+    let {
+        files,
+        metadatas = [],
+        options = [],
+        option = $bindable('Tous'),
+        showPerPage = 18,
+        getUrl,
+        children,
+        filter
+    }: Props = $props();
 
     let searchValue: string = $state('');
 
@@ -41,7 +51,6 @@
     });
 
     let page: number = $state(0);
-    let showPerPage: number = $state(18);
     let maxPage: number = $derived(Math.max(0, Math.ceil(filteredFiles.length / showPerPage) - 1));
 
     let pageFiles = $derived(filteredFiles.slice(page * showPerPage, (page + 1) * showPerPage));
