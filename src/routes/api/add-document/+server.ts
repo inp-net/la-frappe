@@ -11,37 +11,6 @@ const MAX_FILE_SIZE = 10 * 1024 * 1024;
 /** Position par défaut de la DB. */
 const BASE_DIR = resolve(StoragePaths.DEFAULT_DB_LOCATION);
 
-/** Fonction qui vérifie l'intégrité des métadonnées.
- * @param fields : DocumentInfo données du formulaires.
- * @throw error 400 si invalide.
- */
-// function validateMetadata(fields: any, author: string): UploadDocument {
-//     const requiredKeys = ['date', 'type'];
-//
-//     for (const key of requiredKeys) {
-//         if (typeof fields[key] !== 'string' || !fields[key].trim()) {
-//             error(400, `Missing or invalid field: ${key}`);
-//         }
-//     }
-//
-//     const documentTypes = Object.values(DocumentType) as string[];
-//     if (!documentTypes.includes(fields.documentType)) {
-//         error(400, "Invalid document type");
-//     }
-//
-//     return {
-//         school: securePath(fields.school) || error(400, "Invalid characters in school"),
-//         major: securePath(fields.major) || error(400, "Invalid characters in major"),
-//         year: securePath(fields.year) || error(400, "Invalid characters in year"),
-//         minor: securePath(fields.minor) || error(400, "Invalid characters in minor"),
-//         course: securePath(fields.course) || error(400, "Invalid characters in course"),
-//         documentType: fields.documentType,
-//         date: securePath(fields.date) || error(400, "Invalid characters in date"),
-//         hasCorrection: fields.hasCorrection === 'true',
-//         author: author
-//     } as unknown as DocumentInfo;
-// }
-
 /** Fonction qui vérifie que le fichier en input est un pdf.
  * Vérifie la taille, l'extension et la signature du fichier.
  * @param file File à vérifier.
