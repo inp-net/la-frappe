@@ -23,7 +23,7 @@ stages:
         - pnpm config set store-dir .pnpm-store
         - pnpm install --frozen-lockfile
 
-lint_and_check:
+lint:
     <<: *pnpm_setup
     <<: *default_rules
     stage: quality
@@ -31,7 +31,7 @@ lint_and_check:
         - pnpm lint
         - pnpm check
 
-unit_tests:
+tests:
     <<: *pnpm_setup
     <<: *default_rules
     stage: test
