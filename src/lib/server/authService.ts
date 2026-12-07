@@ -99,7 +99,7 @@ export function getConfig(key: string): string | null {
         const fileContent = readFileSync(configPath, 'utf8');
         const config: Record<string, string> = JSON.parse(fileContent);
         return config[key] ?? null;
-    } catch {
+    } catch (err) {
         console.error(`Impossible de lire la configuration ${key}:`, err);
         return null;
     }

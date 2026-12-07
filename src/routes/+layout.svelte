@@ -111,12 +111,6 @@
         margin: 0 auto;
     }
 
-    .sticky {
-        display: flex;
-        justify-content: right;
-        margin: 1em;
-    }
-
     .footer-container {
         background-color: var(--color-bg-app);
         position: fixed;
