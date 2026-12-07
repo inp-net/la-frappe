@@ -21,12 +21,11 @@ export const load: PageServerLoad = async ({ locals }) => {
     // récupérer les identifiants des bannies
     const bans: string[] = getBanList();
 
-
     return {
         ue: ue,
         bans: bans,
         // état initial si les imports sont désactivés
-        locked: getConfig("isImportLocked") === 'true'
+        locked: getConfig('isImportLocked') === 'true'
     };
 };
 
@@ -39,7 +38,7 @@ export const actions: Actions = {
         const formData = await request.formData();
         const documentFile = formData.get('subjects');
         const merge = formData.get('merge') === 'on';
-        
+
         if (!documentFile || !(documentFile instanceof File) || documentFile.size === 0) {
             return fail(400, {
                 message: 'Le fichier est manquant ou invalide.'
@@ -91,9 +90,7 @@ export const actions: Actions = {
         const newName = formData.get('newName')?.toString().trim();
 
         const rawPaths = formData.getAll('paths');
-        const paths = rawPaths
-            .map((p) => p.toString().trim())
-            .filter((p) => p.length > 0);
+        const paths = rawPaths.map(p => p.toString().trim()).filter(p => p.length > 0);
 
         if (!originalName) {
             return fail(400, {
@@ -145,8 +142,7 @@ export const actions: Actions = {
 
         const formData = await request.formData();
         const name: string = formData.get('name') as string;
-        if (name)
-            ban(name);
+        if (name) ban(name);
     },
     unban: async ({ request, locals }) => {
         if (!locals.isAdmin) {
@@ -155,8 +151,7 @@ export const actions: Actions = {
 
         const formData = await request.formData();
         const name: string = formData.get('name') as string;
-        if (name)
-            unban(name);
+        if (name) unban(name);
     },
     toggleBlockImports: async ({ request, locals }) => {
         if (!locals.isAdmin) {
@@ -166,6 +161,6 @@ export const actions: Actions = {
         const formData = await request.formData();
         const isBlocked = formData.get('isBlocked') == 'on';
 
-        setConfig("isImportLocked", isBlocked.toString());
+        setConfig('isImportLocked', isBlocked.toString());
     }
 } satisfies Actions;

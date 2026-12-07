@@ -12,24 +12,14 @@
         options?: string[];
         option?: string;
         getUrl: (file: FileData) => string;
-        alt?: string;
         children?: Snippet;
         // Custom filter function defined by the parent (total flexibility)
         filter?: (file: FileData, searchValue: string, option?: string) => boolean;
     }
 
-    let {
-        files,
-        metadatas = [],
-        options = [],
-        option = $bindable("Tous"),
-        getUrl,
-        alt = "",
-        children,
-        filter
-    }: Props = $props();
+    let { files, metadatas = [], options = [], option = $bindable('Tous'), getUrl, children, filter }: Props = $props();
 
-    let searchValue: string = $state("");
+    let searchValue: string = $state('');
 
     // Filters
     let filteredFiles = $derived(
@@ -39,24 +29,22 @@
             }
             const query = searchValue.toLowerCase().trim();
             if (!query) return true;
-            return file.name.toLowerCase().includes(query) || (file.author || "").toLowerCase().includes(query);
+            return file.name.toLowerCase().includes(query) || (file.author || '').toLowerCase().includes(query);
         })
     );
 
     // Pagination
     $effect(() => {
-        searchValue;
-        option;
+        void searchValue;
+        void option;
         page = 0;
     });
 
     let page: number = $state(0);
     let showPerPage: number = $state(18);
     let maxPage: number = $derived(Math.max(0, Math.ceil(filteredFiles.length / showPerPage) - 1));
-    
-    let pageFiles = $derived(
-        filteredFiles.slice(page * showPerPage, (page + 1) * showPerPage)
-    );
+
+    let pageFiles = $derived(filteredFiles.slice(page * showPerPage, (page + 1) * showPerPage));
 </script>
 
 <!--
@@ -79,10 +67,10 @@
 
     <Stack gap="sm">
         {@render children?.()}
-        {#each pageFiles as file}
+        {#each pageFiles as file, index (index)}
             <File url={getUrl(file)} fileItem={file} showCross={false}>
                 {#snippet metadata()}
-                    {#each metadatas as meta}
+                    {#each metadatas as meta, index (index)}
                         <small class="text-muted">{meta(file)}</small>
                     {/each}
                 {/snippet}

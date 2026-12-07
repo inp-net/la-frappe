@@ -1,28 +1,23 @@
 <script lang="ts">
-    import ListNavigation from "#lib/components/ListNavigation.svelte";
+    import ListNavigation from '#lib/components/ListNavigation.svelte';
     import ActionAddDocument from '#lib/components/ActionAddDocument.svelte';
     import FileList from '#lib/components/FileList.svelte';
     import { type FileData, DocumentType } from '#lib/types/types.js';
-    import { Flex, Stack, Frame } from "azucar-ui";
+    import { Flex, Stack, Frame } from 'azucar-ui';
 
     interface Props {
         fileItems?: FileData[];
-        current?: string[]; 
-        admin: boolean;
+        current?: string[];
         locked: boolean; // si on ne peut pas upload de documents
-    };
+    }
 
-    let { fileItems = [], current = $bindable([]), admin = false, locked = false }: Props = $props();
+    let { fileItems = [], current = $bindable([]), locked = false }: Props = $props();
 
-    let filteredFiles: FileData[] = $derived(
-        fileItems.filter(file => file.name !== 'metadata.json')
-    );
+    let filteredFiles: FileData[] = $derived(fileItems.filter(file => file.name !== 'metadata.json'));
 
-    const containsFolder: boolean = $derived(
-        !fileItems.every((f) => f.isDirectory)
-    );
+    const containsFolder: boolean = $derived(!fileItems.every(f => f.isDirectory));
 
-    let selectedOption = $state("Tous");
+    let selectedOption = $state('Tous');
 </script>
 
 <!--
@@ -33,7 +28,6 @@
 
 <div class="root-layout-wrapper">
     <Flex direction="column" gap="md" style="max-width: 100%; width: 100%; min-width: 0;">
-
         <!-- cette div sert à scroll horizontalement les filtes indépendament de la page -->
         <Stack>
             <Flex gap="md" direction="column" style="maxWidth: '100%', minWidth: 0">
@@ -43,24 +37,22 @@
 
         <FileList
             files={filteredFiles}
-            getUrl={(file) => {
+            getUrl={file => {
                 const filePath = file.path?.[0] ?? '';
                 return file.isDirectory ? `/browse/${filePath}` : `/api/files/${filePath}`;
             }}
-            metadatas = {[
-                (file) => file?.author ?? '',
-                (file) => file?.date?? '',
-            ]}
+            metadatas={[file => file?.author ?? '', file => file?.date ?? '']}
             bind:option={selectedOption}
-            options={["Tous", ...Object.values(DocumentType)]}
+            options={['Tous', ...Object.values(DocumentType)]}
             filter={(file, search, opt) => {
                 const query = search.toLowerCase().trim();
-                const matchesSearch = !query || 
-                    file.name.toLowerCase().includes(query) || 
-                    (file.author || "").toLowerCase().includes(query) ||
-                    (file.type || "").toLowerCase().includes(query);
-                
-                const matchesOption = file.isDirectory || !opt || opt === "Tous" || file.type === opt;
+                const matchesSearch =
+                    !query ||
+                    file.name.toLowerCase().includes(query) ||
+                    (file.author || '').toLowerCase().includes(query) ||
+                    (file.type || '').toLowerCase().includes(query);
+
+                const matchesOption = file.isDirectory || !opt || opt === 'Tous' || file.type === opt;
                 return matchesSearch && matchesOption;
             }}
         >
@@ -77,7 +69,6 @@
                 {/if}
             {/if}
         </FileList>
-
     </Flex>
 </div>
 

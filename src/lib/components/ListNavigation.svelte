@@ -1,10 +1,10 @@
 <script lang="ts">
-
     import { MoveLeft, BookOpen } from '@lucide/svelte';
     import { Button, Flex, Frame } from 'azucar-ui';
     import Breadcrumb from '#lib/components/Breadcrumb.svelte';
     import { page } from '$app/state';
     import { goto } from '$app/navigation';
+    import { resolve } from '$app/paths';
     import { StoragePaths } from '#lib/types/types.js';
 
     let cleanFolderList = $derived(page.params.path?.split('/').filter(Boolean) ?? []);
@@ -17,14 +17,13 @@
 
     function handleNavigation(index: number) {
         if (index === -1) {
-            goto(`/${StoragePaths.DEFAULT_PAGE_LOCATION}`);
+            goto(resolve(`/${StoragePaths.DEFAULT_PAGE_LOCATION}`, {}));
             return;
         }
         const segments = (StoragePaths.DEFAULT_PAGE_LOCATION + (page.params.path ?? '')).split('/').filter(Boolean);
         const targetPath = segments.slice(0, index + 2).join('/');
-        goto(`/${targetPath}`);
+        goto(resolve(`/${targetPath}`, {}));
     }
-
 </script>
 
 <!--

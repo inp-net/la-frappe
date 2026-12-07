@@ -20,35 +20,41 @@ export type ValidatedPath = string & { readonly __brand: unique symbol };
  */
 export function getFilesAt(safePath: ValidatedPath, root: string = StoragePaths.DEFAULT_PAGE_LOCATION): FileData[] {
     if (!existsSync(safePath)) {
-        throw error(404, "Dossier introuvable");
+        throw error(404, 'Dossier introuvable');
     }
 
     const absolutePaths = safePath.split('/');
     const targetPaths = root.split('/');
-    const relativePaths = absolutePaths.slice((absolutePaths.findIndex(
-        (dir : string) => dir === targetPaths[targetPaths.length - 1]
-    ) ?? 0) + 1);
+    const relativePaths = absolutePaths.slice(
+        (absolutePaths.findIndex((dir: string) => dir === targetPaths[targetPaths.length - 1]) ?? 0) + 1
+    );
     const baseRelativePath = relativePaths.join('/');
 
     const files: FileData[] = readdirSync(safePath).map(name => {
         const absoluteFilePath = join(safePath, name);
         const relativeFilePath = join(baseRelativePath, name);
-        
+
         let type = '';
         let author = '';
         let date = '';
 
         try {
             type = getAttributeSync(absoluteFilePath, 'user.type')?.toString() || '';
-        } catch {}
+        } catch {
+            // Ignore missing xattr
+        }
 
         try {
             author = getAttributeSync(absoluteFilePath, 'user.author')?.toString() || '';
-        } catch {}
+        } catch {
+            // Ignore missing xattr
+        }
 
         try {
             date = getAttributeSync(absoluteFilePath, 'user.date')?.toString() || '';
-        } catch {}
+        } catch {
+            // Ignore missing xattr
+        }
 
         return {
             name: name,
@@ -92,7 +98,11 @@ export function getSubjectMetadata(subjectName: string): SubjectMetadata | null 
 /** Méthode pour normaliser un chemin.
  * @param s : string à normaliser.
  */
-export const normalizePath = (s: string) => s.trim().toLowerCase().replaceAll(/[\s&\/\\#,+()$~%.'":*?<>{}\-_]+/g, '_');
+export const normalizePath = (s: string) =>
+    s
+        .trim()
+        .toLowerCase()
+        .replaceAll(/[\s&/\\#,+()$~%.'":*?<>{}\-_]+/g, '_');
 
 /** Sécurise les chemins.
  * @param segment String du chemin (ex: ENSEEIHT/1A/SN).
@@ -112,7 +122,7 @@ export function securePath(input: string): ValidatedPath | null {
     let previous = '';
     let attempts = 0;
     const MAX_ATTEMPTS = 5;
-    
+
     while (decoded !== previous && attempts < MAX_ATTEMPTS) {
         previous = decoded;
         try {
@@ -125,10 +135,15 @@ export function securePath(input: string): ValidatedPath | null {
 
     // Supprime bytes null
     if (input.includes('\0')) return null;
+    // La regex est valide. Supprime lint warning.
+    // eslint-disable-next-line no-control-regex
     if (/[\x00-\x1f\x7f-\x9f]/.test(decoded)) return null;
 
     // Normalisation
-    let normalized = decoded.replace(/\\/g, '/').replace(/\/+/g, '/').replace(/^\/+|\/+$/g, '');
+    const normalized = decoded
+        .replace(/\\/g, '/')
+        .replace(/\/+/g, '/')
+        .replace(/^\/+|\/+$/g, '');
 
     // Bloquage navigations
     if (normalized.includes('..')) return null;
@@ -155,13 +170,13 @@ export function securePath(input: string): ValidatedPath | null {
  */
 export function deleteFile(path: string) {
     if (!existsSync(path)) {
-        throw error(404, "Fichier ou dossier introuvable");
+        throw error(404, 'Fichier ou dossier introuvable');
     }
 
     try {
         // Supprime un fichier ou un dossier (récursivement et de force)
         rmSync(path, { recursive: true, force: true });
-    } catch (err) {
-        throw error(400, "Impossible de supprimer le fichier ou le dossier");
+    } catch {
+        throw error(400, 'Impossible de supprimer le fichier ou le dossier');
     }
 }

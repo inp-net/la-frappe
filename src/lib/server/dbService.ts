@@ -41,13 +41,11 @@ export async function constructTree(): Promise<void> {
     const uploadsRoot = resolve(StoragePaths.DEFAULT_SUBJECT_LOCATION);
     const distRoot = resolve(StoragePaths.DEFAULT_DB_LOCATION);
 
-    console.log("[constructTree] Début de la génération...");
+    console.log('[constructTree] Début de la génération...');
 
     if (await pathExists(distRoot)) {
         const items = await readdir(distRoot);
-        await Promise.all(
-            items.map((item) => rm(join(distRoot, item), { recursive: true, force: true }))
-        );
+        await Promise.all(items.map(item => rm(join(distRoot, item), { recursive: true, force: true })));
     } else {
         await mkdir(distRoot, { recursive: true });
     }
@@ -55,9 +53,7 @@ export async function constructTree(): Promise<void> {
     if (!(await pathExists(uploadsRoot))) return;
 
     const entries = await readdir(uploadsRoot, { withFileTypes: true });
-    const subjects = entries
-        .filter((dirent) => dirent.isDirectory())
-        .map((dirent) => dirent.name);
+    const subjects = entries.filter(dirent => dirent.isDirectory()).map(dirent => dirent.name);
 
     let linksCreated = 0;
 
@@ -103,13 +99,11 @@ export function createSubject(name: string, paths: string[], merge: boolean = fa
         try {
             const raw = readFileSync(metadataPath, 'utf-8');
             const data = JSON.parse(raw) as { paths?: string[] };
-            const existingPaths = Array.isArray(data.paths) 
-                ? data.paths.map(p => normalizePath(resolve(p))) 
-                : [];
+            const existingPaths = Array.isArray(data.paths) ? data.paths.map(p => normalizePath(resolve(p))) : [];
 
             finalPaths = Array.from(new Set([...existingPaths, ...normalizedInput]));
         } catch {
-            console.error("Erreur lors de la lecture des métadonnées existantes");
+            console.error('Erreur lors de la lecture des métadonnées existantes');
         }
     }
 
@@ -146,7 +140,7 @@ export async function renameSubject(oldName: string, newName: string) {
         try {
             await rename(oldSafePath, newSafePath);
         } catch (err) {
-            console.error("Erreur en renommant le dossier ", err);
+            console.error('Erreur en renommant le dossier ', err);
             return;
         }
     }

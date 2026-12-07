@@ -16,15 +16,13 @@ function generateHierarchy() {
             const itemPath = join(DIST_ROOT, item);
             rmSync(itemPath, { recursive: true, force: true });
         }
-        console.log("Contenu de frappe_tree nettoyé.");
+        console.log('Contenu de frappe_tree nettoyé.');
     } else {
         mkdirSync(DIST_ROOT, { recursive: true });
     }
 
     // Parcourir chaque dossier de matière dans static/uploads
-    const subjects = readdirSync(UPLOADS_ROOT).filter(f =>
-        lstatSync(join(UPLOADS_ROOT, f)).isDirectory()
-    );
+    const subjects = readdirSync(UPLOADS_ROOT).filter(f => lstatSync(join(UPLOADS_ROOT, f)).isDirectory());
 
     for (const subject of subjects) {
         const subjectPath = join(UPLOADS_ROOT, subject);
@@ -44,11 +42,11 @@ function generateHierarchy() {
                 mkdirSync(targetDir, { recursive: true });
 
                 const linkName = join(targetDir, subject);
-                
+
                 if (!existsSync(linkName)) {
                     const relativeTarget = relative(dirname(linkName), subjectPath);
                     symlinkSync(relativeTarget, linkName, 'dir');
-                    
+
                     console.log(`Link créé : ${virtualPath} -> ${subject} (relatif: ${relativeTarget})`);
                 }
             }
@@ -57,6 +55,6 @@ function generateHierarchy() {
         }
     }
 
-    console.log("Arborescence générée avec succès ! ");
+    console.log('Arborescence générée avec succès ! ');
 }
 generateHierarchy();

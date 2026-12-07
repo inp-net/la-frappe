@@ -6,9 +6,7 @@ export default defineConfig({
     plugins: [sveltekit()],
     server: {
         fs: {
-            allow: [
-                path.resolve(__dirname, 'static')
-            ]
+            allow: [path.resolve(__dirname, 'static')]
         }
     }
 });

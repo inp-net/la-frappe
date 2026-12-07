@@ -1,23 +1,23 @@
 services:
-  app:
-    # image: la-frappe:latest
-    build: .
-    restart: always
-    ports:
-      - "5173:3000"
-    env_file:
-      - .env
-    environment:
-      - PORT=3000
-      - BETTER_AUTH_SECRET
-      - DEV_FAKE_AUTH
-      - AUTHENTIK_URL
-      - AUTHORIZE_URL
-      - TOKEN_URL
-      - USER_INFO_URL
-      - LOGOUT_URL
-      - REDIRECT_URL
-      - AUTHENTIK_ID
-      - AUTHENTIK_SECRET
-    volumes:
-      - ./data:/app/data
+    app:
+        # image: la-frappe:latest
+        build: .
+        restart: always
+        ports:
+            - '5173:3000'
+        env_file:
+            - .env
+        environment:
+            - PORT=3000
+            - BETTER_AUTH_SECRET
+            - DEV_FAKE_AUTH
+            - AUTHENTIK_URL
+            - AUTHORIZE_URL
+            - TOKEN_URL
+            - USER_INFO_URL
+            - LOGOUT_URL
+            - REDIRECT_URL
+            - AUTHENTIK_ID
+            - AUTHENTIK_SECRET
+        volumes:
+            - ./data:/app/data

@@ -13,7 +13,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 
     let subjects: FileData[] = [];
     if (safeRelativePath) {
-        subjects = getFilesAt(safeRelativePath).map((file) => {
+        subjects = getFilesAt(safeRelativePath).map(file => {
             const metadata = getSubjectMetadata(file.name);
 
             return {

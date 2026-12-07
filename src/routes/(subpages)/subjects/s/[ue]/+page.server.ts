@@ -2,7 +2,6 @@ import type { PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
 
 export const load: PageServerLoad = async ({ params }) => {
-
     const id: string = params.ue;
 
     const projet: Projet | undefined = projects.find((p: Projet) => p.id === id);
@@ -16,4 +15,3 @@ export const load: PageServerLoad = async ({ params }) => {
         projet
     };
 };
-

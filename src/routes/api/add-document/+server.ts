@@ -35,7 +35,7 @@ const BASE_DIR = resolve(StoragePaths.DEFAULT_DB_LOCATION);
 //         year: securePath(fields.year) || error(400, "Invalid characters in year"),
 //         minor: securePath(fields.minor) || error(400, "Invalid characters in minor"),
 //         course: securePath(fields.course) || error(400, "Invalid characters in course"),
-//         documentType: fields.documentType, 
+//         documentType: fields.documentType,
 //         date: securePath(fields.date) || error(400, "Invalid characters in date"),
 //         hasCorrection: fields.hasCorrection === 'true',
 //         author: author
@@ -47,19 +47,19 @@ const BASE_DIR = resolve(StoragePaths.DEFAULT_DB_LOCATION);
  * @param file File à vérifier.
  * @return buffer du fichier.
  */
-async function checkFileIntegrity(file : File | null) {
+async function checkFileIntegrity(file: File | null) {
     if (!file) error(400, 'Fichier manquant.');
-    if (file.size > MAX_FILE_SIZE) error(400, "Fichier trop volumineux.");
-    if (file.type !== 'application/pdf') error(400, "Le format est incorrect.");
+    if (file.size > MAX_FILE_SIZE) error(400, 'Fichier trop volumineux.');
+    if (file.type !== 'application/pdf') error(400, 'Le format est incorrect.');
 
     const arrayBuffer = await file.arrayBuffer();
     const uint8Array = new Uint8Array(arrayBuffer);
-    
-    const signature = Array.from(uint8Array.slice(0, 4))
-                           .map(byte => byte.toString(16).padStart(2, '0'))
-                           .join('');
 
-    if (signature !== "25504446") error(400, "Le pdf n'est pas valide (mauvaise signature)");
+    const signature = Array.from(uint8Array.slice(0, 4))
+        .map(byte => byte.toString(16).padStart(2, '0'))
+        .join('');
+
+    if (signature !== '25504446') error(400, "Le pdf n'est pas valide (mauvaise signature)");
 
     return uint8Array;
 }
@@ -71,8 +71,8 @@ async function checkFileIntegrity(file : File | null) {
  * @return String nom du fichier.
  */
 function generateName(metadata: UploadDocument) {
-    let baseName = `${metadata.type}${metadata.number ? metadata.number : ''}${ metadata.retake ? ' Session 2' : ''} - ${metadata.date} ${metadata.correction ? ' - corrigé' : ''}`;
-    
+    const baseName = `${metadata.type}${metadata.number ? metadata.number : ''}${metadata.retake ? ' Session 2' : ''} - ${metadata.date} ${metadata.correction ? ' - corrigé' : ''}`;
+
     const filePath = metadata.path;
     let finalName = baseName;
     let counter = 1;
@@ -94,7 +94,7 @@ function saveFile(buffer: Uint8Array, metadata: UploadDocument) {
     const fullPath = join(metadata.path, fileName);
 
     if (!fullPath.startsWith(BASE_DIR)) {
-        error(403, "Access denied");
+        error(403, 'Access denied');
     }
 
     try {
@@ -113,8 +113,8 @@ function saveFile(buffer: Uint8Array, metadata: UploadDocument) {
             setAttributeSync(fullPath, 'user.date', fullDateStr);
             setAttributeSync(fullPath, 'user.correction', metadata.correction.toString());
             setAttributeSync(fullPath, 'user.type', metadata.type);
-        } catch (err) {
-            console.warn("Extended attributes not supported on this filesystem.");
+        } catch {
+            console.warn('Extended attributes not supported on this filesystem.');
         }
 
         if (!existsSync(fullPath)) {
@@ -122,7 +122,7 @@ function saveFile(buffer: Uint8Array, metadata: UploadDocument) {
         }
         NewLog(`Document '${fileName}' dans '${fullPath}' ajouté par ${metadata.author}`, LogCategory.DOCUMENT_ADD);
     } catch (err) {
-        console.error(err)
+        console.error(err);
         error(500, "Erreur d'écriture du fichier");
     }
 }
@@ -135,10 +135,13 @@ export const POST: RequestHandler = async ({ request, locals }) => {
     }
 
     if (isBan(session.user)) {
-        return json({ 
-            error: 'Forbidden', 
-            message: "Vous êtes banni de La-Frappe. Si vous pensez que c'est une erreur, contactez net7"
-        }, { status: 403 });
+        return json(
+            {
+                error: 'Forbidden',
+                message: "Vous êtes banni de La-Frappe. Si vous pensez que c'est une erreur, contactez net7"
+            },
+            { status: 403 }
+        );
     }
 
     const data = await request.formData();
@@ -153,12 +156,12 @@ export const POST: RequestHandler = async ({ request, locals }) => {
         type: data.get('type') as DocumentType,
         author: session.user.name,
         number: parseInt(data.get('number') as string),
-        retake: data.get('retake') === 'on',
+        retake: data.get('retake') === 'on'
     };
 
     const file = form.document;
     if (!(file instanceof File)) {
-        error(400, "Fichier manquant ou invalide.");
+        error(400, 'Fichier manquant ou invalide.');
     }
 
     const fileContent = await checkFileIntegrity(file);
@@ -167,9 +170,10 @@ export const POST: RequestHandler = async ({ request, locals }) => {
         // const metadata = validateMetadata(rawFields, session.user.name);
         saveFile(fileContent, form);
         return json({ message: 'Fichier ajouté avec succès' }, { status: 201 });
-    } catch (err: any) {
-        const status = err.status || 500;
-        const message = err.body?.message || "Une erreur interne est survenue.";
+    } catch (err: unknown) {
+        const e = err as { status?: number; body?: { message?: string } };
+        const status = e.status || 500;
+        const message = e.body?.message || 'Une erreur interne est survenue.';
         return json({ message }, { status });
     }
 };

@@ -1,6 +1,6 @@
 <script lang="ts">
     import { enhance } from '$app/forms';
-    import { Check, Search, Plus, X, Gavel} from '@lucide/svelte';
+    import { Check, Search, Plus, X, Gavel } from '@lucide/svelte';
     import type { PageData } from './$types.js';
     import type { FileData, SubjectMetadata } from '#lib/types/types.js';
     import { Stack, Flex, TextInput, Button, Switch, Details, Frame } from 'azucar-ui';
@@ -22,24 +22,19 @@
 
     // UEs
     const ue: FileData[] = $derived(data.ue ?? []);
-    const ueNames = $derived(ue?.map((u) => u.name) ?? []);
+    const ueNames = $derived(ue?.map(u => u.name) ?? []);
     let ueSelected: FileData | undefined = $state();
-    let ueSearched: string = $state("");
+    let ueSearched: string = $state('');
     let metadata: SubjectMetadata | null = $state(null);
 
-    let ueNameChange: string = $state("");
-
+    let ueNameChange: string = $derived(ueSelected?.name ?? '');
     let paths: string[] = $state([]);
-
-    $effect(() => {
-        ueNameChange = ueSelected?.name ?? "";
-    });
 
     /** Recherche des UEs. */
     async function handleSearch(event?: Event) {
         event?.preventDefault();
 
-        const foundUe = ue.find((u) => u.name === ueSearched);
+        const foundUe = ue.find(u => u.name === ueSearched);
         ueSelected = foundUe;
 
         if (!ueSearched.trim()) return;
@@ -51,41 +46,30 @@
             metadata = await response.json();
             ueNameChange = ueSearched;
 
-            metadata?.paths?.forEach((path: string, i: number) => paths[i] = path)
-        } catch (err) {
+            metadata?.paths?.forEach((path: string, i: number) => (paths[i] = path));
+        } catch {
             metadata = null;
         }
     }
 
-
     // banlist
     const banlist: string[] = $derived(data.bans);
-    let banSearched: string = $state("");
-    const banlistSearched: string[] = $derived(
-        banlist
-            .filter(n => n.startsWith(banSearched))
-    );
+    let banSearched: string = $state('');
+    const banlistSearched: string[] = $derived(banlist.filter(n => n.startsWith(banSearched)));
 </script>
 
 {#snippet list(bindPaths?: string[])}
     <Stack gap="xs">
         <p>Paths</p>
         {#if bindPaths}
-            {#each bindPaths as _, i}
+            {#each bindPaths, i (i)}
                 <Flex gap="xxs">
                     <TextInput name="paths" bind:value={bindPaths[i]} placeholder="/mon/chemin" style="flex-grow: 1;" />
-                    <Button type="button" variant='outline' icon={X} onclick={() => bindPaths.splice(i, 1)} />
+                    <Button type="button" variant="outline" icon={X} onclick={() => bindPaths.splice(i, 1)} />
                 </Flex>
             {/each}
 
-            <Button 
-                type="button"
-                icon={Plus} 
-                variant="outline" 
-                onclick={() => bindPaths.push('')}
-            >
-                Ajouter un path
-            </Button>
+            <Button type="button" icon={Plus} variant="outline" onclick={() => bindPaths.push('')}>Ajouter un path</Button>
         {/if}
     </Stack>
 {/snippet}
@@ -94,38 +78,24 @@
     <h2>Admin board</h2>
 
     <Stack>
-
         <!-- gestion base de donnes -->
 
         <h3>Gestion de la base de donnée</h3>
         <Details summary="Importer un JSON" framed={true} border={true}>
             <p>
-                Importer des UEs sous forme de Json. Le Json doit être une
-                liste contenant au moins un attribut <strong>slug:
-                string</strong> et <strong>paths: string</strong>.
+                Importer des UEs sous forme de Json. Le Json doit être une liste contenant au moins un attribut <strong>
+                    slug: string
+                </strong>
+                et <strong>paths: string</strong>.
             </p>
             <form method="POST" action="?/addSubjects" enctype="multipart/form-data" use:enhance={pending}>
                 <Stack>
-                    <input
-                        type="file"
-                        id="subjects"
-                        name="subjects"
-                        accept=".json"
-                        bind:files={file}
-                    />
+                    <input type="file" id="subjects" name="subjects" accept=".json" bind:files={file} />
 
                     <Switch id="merge" name="merge">Fusionner en cas de conflit</Switch>
 
-                    <Flex gap="xs" style="flex-grow: 1" justify='right'>
-                        <Button 
-                            type="submit"
-                            icon={Check} 
-                            class="success" 
-                            name="Success" 
-                            loading={loading}
-                        >
-                            Ajouter
-                        </Button>
+                    <Flex gap="xs" style="flex-grow: 1" justify="right">
+                        <Button type="submit" icon={Check} class="success" name="Success" {loading}>Ajouter</Button>
                     </Flex>
                 </Stack>
             </form>
@@ -145,31 +115,20 @@
                 >
                     Rechercher une UE
                 </TextInput>
-                
+
                 {#if ueSelected && metadata}
                     <form method="POST" action="?/editMetadata" use:enhance={pending}>
                         <input type="hidden" name="originalName" value={ueSelected.name} />
 
                         <Stack gap="md">
-                            <TextInput
-                                name="newName"
-                                placeholder="technologie objet"
-                                bind:value={ueNameChange}
-                            >
+                            <TextInput name="newName" placeholder="technologie objet" bind:value={ueNameChange}>
                                 Nom de l'UE
                             </TextInput>
-                            
+
                             {@render list(metadata.paths)}
-                            
-                            <Flex gap="xs" style="flex-grow: 1" justify='right'>
-                                <Button 
-                                    type="submit"
-                                    icon={Check} 
-                                    class="success" 
-                                    loading={loading}
-                                >
-                                    Modifier
-                                </Button>
+
+                            <Flex gap="xs" style="flex-grow: 1" justify="right">
+                                <Button type="submit" icon={Check} class="success" {loading}>Modifier</Button>
                             </Flex>
                         </Stack>
                     </form>
@@ -182,15 +141,7 @@
         <Details summary="Générer l'arbre" framed={true} border={true}>
             <form method="POST" action="?/genTree" use:enhance={pending}>
                 <Flex>
-                    <Button 
-                        type="submit"
-                        icon={Check} 
-                        class="success" 
-                        name="Success" 
-                        loading={loading}
-                    >
-                        Générer l'arbre
-                    </Button>
+                    <Button type="submit" icon={Check} class="success" name="Success" {loading}>Générer l'arbre</Button>
                 </Flex>
             </form>
         </Details>
@@ -217,17 +168,13 @@
                         >
                             Identifiant de l'utilisateur
                         </TextInput>
-                        <Button
-                            icon={Gavel}
-                            class="danger"
-                            type="submit"
-                        >Bannir</Button>
+                        <Button icon={Gavel} class="danger" type="submit">Bannir</Button>
                     </Flex>
                 </form>
                 <Stack gap="xs">
                     <p>Liste des bannis - {banlist.length} utilisateur(s)</p>
                     {#if banlist.length > 0}
-                        {#each banlistSearched.slice(0, 9) as ban}
+                        {#each banlistSearched.slice(0, 9) as ban (ban)}
                             <form method="POST" action="?/unban">
                                 <input type="hidden" name="name" value={ban} />
 
@@ -249,18 +196,17 @@
         <Frame>
             <form method="POST" action="?/toggleBlockImports" use:enhance={pending}>
                 <Stack>
-                    <Switch 
-                        name="isBlocked" 
+                    <Switch
+                        name="isBlocked"
                         disabled={loading}
                         checked={data.locked}
-                        onchange={(e) => e.currentTarget.form?.requestSubmit()}
+                        onchange={e => e.currentTarget.form?.requestSubmit()}
                     >
                         Bloquer l'ajout de documents
                     </Switch>
                 </Stack>
             </form>
         </Frame>
-
     </Stack>
 
     <div style="height: 10rem;"></div>

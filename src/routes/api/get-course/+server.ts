@@ -51,7 +51,7 @@ export const GET: RequestHandler = async ({ url, locals }) => {
             const metadata = JSON.parse(metadataString);
             returnData.paths = metadata.paths;
         }
-    } catch (err) {
+    } catch {
         // En cas d'erreur de lecture/parse ou dossier inexistant
         return json({ error: 'Dossier introuvable ou erreur de lecture' }, { status: 404 });
     }

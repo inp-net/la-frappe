@@ -9,14 +9,16 @@ import { securePath } from '#lib/server/fileService.js';
  * @param path : Path où la recherche s'effectue.
  */
 export const GET: RequestHandler = async ({ url, locals }) => {
-
     // Authentification
     const session = await locals.auth();
     if (!session) {
-        return json({ 
-            error: 'Unauthorized', 
-            message: 'Vous devez être connecté' 
-        }, { status: 401 });
+        return json(
+            {
+                error: 'Unauthorized',
+                message: 'Vous devez être connecté'
+            },
+            { status: 401 }
+        );
     }
 
     const rawPath = url.searchParams.get('path') || '';
@@ -25,7 +27,7 @@ export const GET: RequestHandler = async ({ url, locals }) => {
     if (!safePath) {
         return json({ error: 'Invalid path' }, { status: 400 });
     }
-    
+
     const items = getFilesAt(safePath);
     return json(items);
-}
+};

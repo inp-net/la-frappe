@@ -8,9 +8,7 @@
 </script>
 
 <svelte:head>
-    <title>
-        La Frappe · Listes des UEs
-    </title>
+    <title>La Frappe · Listes des UEs</title>
 </svelte:head>
 
 <Flex direction="column" gap="xl" padding="lg" style="margin-bottom: 10rem; padding-top: 0;">
@@ -18,20 +16,18 @@
         <Flex direction="column" gap="lg" justify="center" align="center" style="width: 100%;">
             <FileList
                 files={data.subjects ?? []}
-                getUrl={(file) => {
+                getUrl={file => {
                     return StoragePaths.DEFAULT_PAGE_LOCATION + (file.path?.[0] ?? '');
                 }}
-                metadatas={[
-                    (f: FileData) => f.path?.[0].split('/')[0] ?? ''
-                ]}
-                filter={(file, search, opt) => {
+                metadatas={[(f: FileData) => f.path?.[0].split('/')[0] ?? '']}
+                filter={(file, search) => {
                     const query = search.toLowerCase().trim();
                     if (!query) return true;
 
                     const name = file.name.toLowerCase();
-                    const path = (file.path?.[0] || "").toLowerCase();
-                    const author = (file.author || "").toLowerCase();
-                    const type = (file.type || "").toLowerCase();
+                    const path = (file.path?.[0] || '').toLowerCase();
+                    const author = (file.author || '').toLowerCase();
+                    const type = (file.type || '').toLowerCase();
 
                     return name.includes(query) || path.includes(query) || author.includes(query) || type.includes(query);
                 }}

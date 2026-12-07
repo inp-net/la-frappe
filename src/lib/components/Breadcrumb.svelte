@@ -14,7 +14,7 @@
     let breadcrumbRoot: HTMLElement | null = $state(null);
 
     $effect(() => {
-        file_list;
+        void file_list.length;
         tick().then(() => {
             requestAnimationFrame(() => {
                 if (breadcrumbRoot) {
@@ -29,7 +29,6 @@
             });
         });
     });
-
 </script>
 
 <!--
@@ -46,11 +45,11 @@
                     <h4 id="root">/</h4>
                 </Button>
             </div>
-            {#each file_list as folder, index}
+            {#each file_list as folder, index (index)}
                 <Box padding="xxs" style="display: flex; align-items: center; flex-shrink: 0;">
                     <ChevronRight size={16} />
                 </Box>
-                
+
                 <Button variant="ghost" onclick={() => onFolderClick?.(index)} style="flex-shrink: 0;">
                     <h4>{folder}</h4>
                 </Button>
@@ -76,7 +75,7 @@
         display: flex;
         align-items: center;
         text-transform: capitalize;
-        color: var(--color-fg-high); 
+        color: var(--color-fg-high);
     }
 
     #root {

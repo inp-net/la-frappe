@@ -1,6 +1,6 @@
 <script lang="ts">
-    import { Badge } from "azucar-ui";
-    import { flip } from "svelte/animate";
+    import { Badge } from 'azucar-ui';
+    import { flip } from 'svelte/animate';
 
     interface Props {
         readonly filters: readonly string[];
@@ -8,30 +8,22 @@
         onFilterClick?: (index: number) => void;
     }
 
-    let {
-        filters,
-        activeIndexes = $bindable([]),
-        onFilterClick,
-    }: Props = $props();
+    let { filters, activeIndexes = $bindable([]), onFilterClick }: Props = $props();
 
     let isTousActive = $derived(activeIndexes.length === 0);
 
     let sortedFilters = $derived(
         [
-            { id: "all", name: "Tous", originalIndex: -1, isTous: true },
+            { id: 'all', name: 'Tous', originalIndex: -1, isTous: true },
             ...filters.map((name, originalIndex) => ({
                 id: `filter-${originalIndex}`,
                 name,
                 originalIndex,
-                isTous: false,
-            })),
+                isTous: false
+            }))
         ].sort((a, b) => {
-            const aActive = a.isTous
-                ? isTousActive
-                : activeIndexes.includes(a.originalIndex);
-            const bActive = b.isTous
-                ? isTousActive
-                : activeIndexes.includes(b.originalIndex);
+            const aActive = a.isTous ? isTousActive : activeIndexes.includes(a.originalIndex);
+            const bActive = b.isTous ? isTousActive : activeIndexes.includes(b.originalIndex);
 
             if (aActive !== bActive) {
                 return aActive ? -1 : 1;
@@ -41,7 +33,7 @@
             if (b.isTous) return -1;
 
             return a.originalIndex - b.originalIndex;
-        }),
+        })
     );
 
     function handleInternalClick(index: number) {
@@ -49,7 +41,7 @@
             activeIndexes = [];
         } else {
             if (activeIndexes.includes(index)) {
-                activeIndexes = activeIndexes.filter((i) => i !== index);
+                activeIndexes = activeIndexes.filter(i => i !== index);
             } else {
                 activeIndexes = [...activeIndexes, index];
             }
@@ -67,9 +59,7 @@
 
 <div class="scrollable flex-container">
     {#each sortedFilters as { id, name, originalIndex, isTous } (id)}
-        {@const isActive = isTous
-            ? isTousActive
-            : activeIndexes.includes(originalIndex)}
+        {@const isActive = isTous ? isTousActive : activeIndexes.includes(originalIndex)}
 
         <button
             type="button"
@@ -77,7 +67,7 @@
             animate:flip={{ duration: 200 }}
             onclick={() => handleInternalClick(originalIndex)}
         >
-            <Badge variant={isActive ? undefined : "outline"}>
+            <Badge variant={isActive ? undefined : 'outline'}>
                 {name}
             </Badge>
         </button>
@@ -120,4 +110,3 @@
         will-change: transform;
     }
 </style>
-

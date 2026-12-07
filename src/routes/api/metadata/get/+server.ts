@@ -11,14 +11,16 @@ import { existsSync, readFileSync } from 'fs';
  * @param name : nom de l'UE
  */
 export const GET: RequestHandler = async ({ url, locals }) => {
-
     // Authentification
     const session = await locals.auth();
     if (!session) {
-        return json({ 
-            error: 'Unauthorized', 
-            message: 'Vous devez être connecté' 
-        }, { status: 401 });
+        return json(
+            {
+                error: 'Unauthorized',
+                message: 'Vous devez être connecté'
+            },
+            { status: 401 }
+        );
     }
 
     const name = url.searchParams.get('name') || '';
@@ -34,6 +36,6 @@ export const GET: RequestHandler = async ({ url, locals }) => {
     if (existsSync(metadataPath)) {
         metadata = JSON.parse(readFileSync(metadataPath, 'utf-8'));
     }
-    
+
     return json(metadata);
-}
+};

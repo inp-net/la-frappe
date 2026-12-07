@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { Flex, Frame, Button } from "azucar-ui";
+    import { Flex, Frame, Button } from 'azucar-ui';
     import { Plus } from '@lucide/svelte';
     import ModalAddDocument from '#lib/components/ModalAddDocument.svelte';
 
@@ -13,8 +13,8 @@
 
 <Button
     variant="ghost"
-    onmouseenter={() => isHovered = true} 
-    onmouseleave={() => isHovered = false}
+    onmouseenter={() => (isHovered = true)}
+    onmouseleave={() => (isHovered = false)}
     command="show-popover"
     commandfor="add-file"
     style="padding: 0; margin: 0; text-decoration: none;"
@@ -26,7 +26,7 @@
     >
         <Flex align="center" wrap={false}>
             <Flex wrap={false}>
-                <Plus size="1em"/>
+                <Plus size="1em" />
             </Flex>
             <h4 class="file-name">Ajouter un document</h4>
         </Flex>
